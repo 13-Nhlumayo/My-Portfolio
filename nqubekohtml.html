@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack Developer Portfolio</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#d3bbe5',
+                        'secondary': '#dedcff',
+                        'accent': '#ff3be1',
+                        'background': '#ab70bf',
+                        'text': '#ffffff'
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'morph': 'morph 8s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'bounce-in': 'bounceIn 0.6s ease-out',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'text-shimmer': 'textShimmer 3s ease-in-out infinite',
+                        'spin-slow': 'spin 3s linear infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'mesh-gradient': 'linear-gradient(135deg, #ab70bf 0%, #d3bbe5 25%, #dedcff 50%, #ff3be1 75%, #ab70bf 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #ab70bf;
+            color: #ffffff;
+        }
+
+        /* Custom Animations */
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px #ff3be1, 0 0 40px #ff3be1, 0 0 60px #ff3be1; }
+            to { box-shadow: 0 0 30px #d3bbe5, 0 0 60px #d3bbe5, 0 0 90px #d3bbe5; }
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 59, 225, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(211, 187, 229, 0.8), 0 0 60px rgba(211, 187, 229, 0.6); }
+        }
+
+        @keyframes textShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Glassmorphism effect with new colors */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-dark {
+            background: rgba(171, 112, 191, 0.3);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gradient text with new colors */
+        .gradient-text {
+            background: linear-gradient(135deg, #ff3be1 0%, #d3bbe5 25%, #dedcff 50%, #ffffff 75%, #ff3be1 100%);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 8s ease infinite;
+        }
+
+        /* Shimmer text effect */
+        .shimmer-text {
+            background: linear-gradient(90deg, #ffffff 0%, #ff3be1 50%, #d3bbe5 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShimmer 3s ease-in-out infinite;
+        }
+
+        /* Modern card hover effects */
+        .modern-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(171, 112, 191, 0.1);
+            border: 1px solid rgba(255, 59, 225, 0.2);
+        }
+
+        .modern-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 59, 225, 0.3);
+        }
+
+        /* Bento Grid Styles */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 2rem;
+            height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .bento-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 59, 225, 0.1), rgba(211, 187, 229, 0.1));
+            z-index: -1;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ff3be1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: linear-gradient(45deg, #ff3be1, #d3bbe5);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            top: 10%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 15px;
+            height: 15px;
+            bottom: 15%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 12px;
+            height: 12px;
+            top: 60%;
+            right: 5%;
+            animation-delay: 4s;
+        }
+
+        .typing-animation {
+            border-right: 2px solid #ff3be1;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: #ff3be1; }
+            51%, 100% { border-color: transparent; }
+        }
+
+        /* Mobile hamburger menu */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100vh;
+            background: rgba(171, 112, 191, 0.95);
+            backdrop-filter: blur(20px);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding-top: 100px;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #ff3be1, #d3bbe5);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #ab70bf;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff3be1, #d3bbe5);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #d3bbe5, #dedcff);
+        }
+
+        /* Active nav link */
+        .nav-link.active {
+            color: white;
+        }
+
+        .nav-link.active span {
+            width: 100% !important;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                height: auto;
+                gap: 1rem;
+            }
+
+            .profile-container {
+                width: 250px;
+                height: 250px;
+            }
+
+            .bento-item {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(180deg, #ff3be1, #d3bbe5);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12.5px;
+            background: #ab70bf;
+            border: 4px solid #ff3be1;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+        }
+
+        .timeline-item.right::after {
+            left: -12.5px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 59, 225, 0.3);
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff3be1;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .timeline-description {
+            color: #dedcff;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 19px;
+            }
+
+            .timeline-item.right {
+                left: 0%;
+            }
+        }
+
+        /* Skills section with new colors */
+        #skills {
+            padding: 60px 20px 40px;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: #ab70bf;
+        }
+
+        #skills::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 80px;
+            width: 128px;
+            height: 128px;
+            background: rgba(255, 59, 225, 0.2);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        #skills::after {
+            content: '';
+            position: absolute;
+            top: 160px;
+            right: 128px;
+            width: 96px;
+            height: 96px;
+            background: rgba(211, 187, 229, 0.2);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        #skills .skill-category {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(255, 59, 225, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        #skills .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff3be1, #d3bbe5);
+        }
+
+        #skills .skill-category ul li {
+            background: linear-gradient(135deg, #ff3be1, #d3bbe5);
+            color: #ffffff;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        #skills .skill-category ul li:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #d3bbe5, #dedcff);
+            box-shadow: 0 5px 20px rgba(255, 59, 225, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass-dark px-6 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="text-2xl font-bold gradient-text cursor-pointer">Portfolio</div>
+                
+                <!-- Desktop Menu -->
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#home" class="nav-link text-gray-200 hover:text-white transition-colors duration-300 relative group">Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-accent to-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#about" class="nav-link text-gray-200 hover:text-white transition-colors duration-300 relative group">About
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-accent to-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#skills" class="nav-link text-gray-200 hover:text-white transition-colors duration-300 relative group">Skills
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-accent to-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#projects" class="nav-link text-gray-200 hover:text-white transition-colors duration-300 relative group">Projects
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-accent to-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#timeline" class="nav-link text-gray-200 hover:text-white transition-colors duration-300 relative group">Timeline
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-accent to-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                    <li><a href="#contact" class="nav-link text-gray-200 hover:text-white transition-colors duration-300 relative group">Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-accent to-primary group-hover:w-full transition-all duration-300"></span>
+                    </a></li>
+                </ul>
+
+                <!-- Mobile Menu Button -->
+                <div class="hamburger md:hidden" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="flex flex-col space-y-6 px-8">
+                <li><a href="#home" class="nav-link text-2xl text-gray-200 hover:text-white transition-colors duration-300">Home</a></li>
+                <li><a href="#about" class="nav-link text-2xl text-gray-200 hover:text-white transition-colors duration-300">About</a></li>
+                <li><a href="#skills" class="nav-link text-2xl text-gray-200 hover:text-white transition-colors duration-300">Skills</a></li>
+                <li><a href="#projects" class="nav-link text-2xl text-gray-200 hover:text-white transition-colors duration-300">Projects</a></li>
+                <li><a href="#timeline" class="nav-link text-2xl text-gray-200 hover:text-white transition-colors duration-300">Timeline</a></li>
+                <li><a href="#contact" class="nav-link text-2xl text-gray-200 hover:text-white transition-colors duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Bento Grid -->
+    <section id="home" class="min-h-screen relative overflow-hidden bg-background flex items-center justify-center pt-20">
+        <div class="bento-grid">
+            <!-- Left side - Profile Image (40%) -->
+            <div class="bento-item">
+                <div class="profile-container">
+                    <img src="images/NqubeOne.jpg" alt="Nqubeko Nhlumayo" class="profile-image" />
+                    <div class="floating-elements">
+                        <div class="floating-element"></div>
+                        <div class="floating-element"></div>
+                        <div class="floating-element"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right side - Introduction Text (60%) -->
+            <div class="bento-item text-left">
+                <div class="space-y-6">
+                    <div class="space-y-2">
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight">
+                            <span class="block text-white">Hello, I'm</span>
+                            <span class="block shimmer-text">Nqubeko Nhlumayo</span>
+                        </h1>
+                        <h2 class="text-2xl md:text-3xl font-bold gradient-text">
+                            Frontend Developer
+                        </h2>
+                    </div>
+                    
+                    <p class="text-lg md:text-xl text-gray-100 leading-relaxed max-w-2xl">
+                        A passionate software developer who transforms ideas into beautiful, functional web experiences. 
+                        I specialise in creating modern, responsive applications that users love to interact with.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                            <span class="text-gray-200">Available for freelance work</span>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+                            <span class="text-gray-200">Based in Durban, South Africa</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#projects" 
+                           class="px-8 py-3 bg-gradient-to-r from-accent to-primary text-white rounded-full font-semibold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl animate-pulse-glow">
+                            View My Work
+                        </a>
+                        <a href="#contact" 
+                           class="px-8 py-3 border-2 border-white/30 text-white rounded-full font-semibold hover:bg-white/10 transition-all duration-300">
+                            Let's Connect
+                        </a>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4 pt-4">
+                        <a href="https://github.com/NqubekoNhlumayo" target="_blank" 
+                           class="w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center hover:bg-accent/20 transition-all duration-300">
+                            <i class="fab fa-github text-xl text-white"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/nqubeko-nhlumayo-6817b024b/" target="_blank"
+                           class="w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center hover:bg-accent/20 transition-all duration-300">
+                            <i class="fab fa-linkedin text-xl text-white"></i>
+                        </a>
+                        <a href="https://wa.me/+27814481920?text=Hello%20Nqubeko,%20may%20I%20chat%20with%20you?" target="_blank"
+                           class="w-12 h-12 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full flex items-center justify-center hover:bg-accent/20 transition-all duration-300">
+                            <i class="fab fa-whatsapp text-xl text-white"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background decorative elements -->
+        <div class="absolute top-10 left-10 w-32 h-32 bg-accent/20 rounded-full blur-xl animate-float"></div>
+        <div class="absolute bottom-20 right-20 w-24 h-24 bg-primary/20 rounded-full blur-xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 right-10 w-16 h-16 bg-secondary/20 rounded-full blur-xl animate-float" style="animation-delay: 4s;"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-background relative overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-20 w-32 h-32 bg-accent/20 rounded-full blur-xl animate-float"></div>
+            <div class="absolute top-40 right-32 w-24 h-24 bg-primary/20 rounded-full blur-xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-32 left-1/3 w-40 h-40 bg-secondary/20 rounded-full blur-xl animate-float" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">About Me</h2>
+            
+            <div class="grid md:grid-cols-2 gap-16 items-center mb-16">
+                <div class="relative flex justify-center">
+                    <div class="relative w-80 h-80">
+                        <div class="absolute inset-0 bg-gradient-to-br from-accent to-primary rounded-full animate-morph opacity-80"></div>
+                        <div class="relative w-full h-full flex items-center justify-center glass rounded-full animate-glow p-4">
+                            <img src="images/nqubeko.jpg" alt="Nqubeko Nhlumayo" class="w-full h-full object-cover rounded-full" />
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-8 h-8 bg-secondary rounded-full animate-float opacity-80"></div>
+                        <div class="absolute -bottom-4 -left-4 w-6 h-6 bg-accent rounded-full animate-float opacity-80" style="animation-delay: 1s;"></div>
+                        <div class="absolute top-1/2 -right-8 w-4 h-4 bg-primary rounded-full animate-float opacity-80" style="animation-delay: 3s;"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="space-y-4 text-gray-100 leading-relaxed">
+                        <p class="text-lg">
+                            Hi, I'm <span class="text-accent font-semibold">Nqubeko Nhlumayo</span>, a passionate software developer born on January 13, 2002, in Umgababa, Durban. My journey began at <span class="text-primary font-semibold">Amagcino Primary School</span>, followed by <span class="text-primary font-semibold">Umgababa Primary School</span> and <span class="text-primary font-semibold">Naidoo Memorial Primary School</span>, where I overcame challenges and built resilience.
+                        </p>
+                        
+                        <p class="text-lg">
+                            I pursued my high school education at <span class="text-primary font-semibold">Rossburgh High School</span>, and later followed my passion for technology at <span class="text-primary font-semibold">Mangosuthu University of Technology</span>, earning a Diploma in Information Communication Technology.
+                        </p>
+                        
+                        <p class="text-lg">
+                            With a love for coding and a knack for problem-solving, I specialise in creating user-friendly applications. When I'm not coding, you can find me exploring new tech trends or sketching designs.
+                        </p>
+                        
+                        <p class="text-lg">
+                            Recently, I discovered a new hobby, <span class="text-accent font-semibold">running</span>! What I initially disliked became a source of motivation and discipline. I'm now proud to say I'm a <span class="text-accent font-semibold">three-time 5km medalist</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stats Section -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <div class="glass p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">3x</div>
+                    <div class="text-gray-200">Medal Winner</div>
+                    <div class="text-sm text-gray-300 mt-1">5km Running</div>
+                </div>
+                
+                <div class="glass p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">2024</div>
+                    <div class="text-gray-200">Graduate</div>
+                    <div class="text-sm text-gray-300 mt-1">ICT Diploma</div>
+                </div>
+                
+                <div class="glass p-6 rounded-xl text-center">
+                    <div class="text-3xl font-bold gradient-text mb-2">∞</div>
+                    <div class="text-gray-200">Passion</div>
+                    <div class="text-sm text-gray-300 mt-1">For Technology</div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="text-center mt-16">
+                <div class="inline-flex items-center space-x-4 glass px-8 py-4 rounded-full">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
+                        <span class="text-gray-200">Available for new opportunities</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">My Skills & Expertise</h2>
+        
+        <h3 class="text-3xl font-bold text-center mb-8 gradient-text">Technical Skills</h3>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+            <div class="skill-category relative">
+                <h4 class="text-xl font-bold mb-4 text-white">Front-End Development</h4>
+                <ul class="space-y-2">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>FlutterFlow</li>
+                    <li>WordPress</li>
+                    <li>Figma</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category relative">
+                <h4 class="text-xl font-bold mb-4 text-white">Back-End & Database</h4>
+                <ul class="space-y-2">
+                    <li>MySQL</li>
+                    <li>PHP</li>
+                    <li>HeidiSQL</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category relative">
+                <h4 class="text-xl font-bold mb-4 text-white">Programming Languages</h4>
+                <ul class="space-y-2">
+                    <li>Java</li>
+                    <li>C#</li>
+                    <li>Python</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category relative">
+                <h4 class="text-xl font-bold mb-4 text-white">Tools & IDEs</h4>
+                <ul class="space-y-2">
+                    <li>Visual Studio Code</li>
+                    <li>NetBeans</li>
+                    <li>FlutterFlow</li>
+                    <li>WordPress</li>
+                    <li>Figma</li>
+                </ul>
+            </div>
+            
+            <div class="skill-category relative">
+                <h4 class="text-xl font-bold mb-4 text-white">API & Integration</h4>
+                <ul class="space-y-2">
+                    <li>API Dog (Testing & Integration)</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="text-3xl font-bold text-center mb-8 gradient-text">Professional Certifications</h3>
+        <div class="max-w-4xl mx-auto space-y-4">
+            <a href="https://www.credly.com/badges/6d23dd98-1c06-496d-ba15-e8b95837a353/public_url" 
+               class="block glass p-6 rounded-xl hover:bg-white/20 transition-all duration-300 text-center" 
+               target="_blank" rel="noopener noreferrer">
+                <span class="text-lg font-semibold text-white">Hybrid Cloud Introduction</span>
+                <i class="fas fa-external-link-alt ml-2 text-accent"></i>
+            </a>
+            <a href="https://www.credly.com/badges/97576e66-4c4d-4eb3-9708-1790f673745a/public_url" 
+               class="block glass p-6 rounded-xl hover:bg-white/20 transition-all duration-300 text-center" 
+               target="_blank" rel="noopener noreferrer">
+                <span class="text-lg font-semibold text-white">Coding Introduction</span>
+                <i class="fas fa-external-link-alt ml-2 text-accent"></i>
+            </a>
+            <a href="https://www.credly.com/badges/9ae3d937-113c-480c-87f7-16fbbc95345c/public_url" 
+               class="block glass p-6 rounded-xl hover:bg-white/20 transition-all duration-300 text-center" 
+               target="_blank" rel="noopener noreferrer">
+                <span class="text-lg font-semibold text-white">Cloud Introduction</span>
+                <i class="fas fa-external-link-alt ml-2 text-accent"></i>
+            </a>
+        </div>
+    </section>
+
+   <!-- Projects Section -->
+<section id="projects" class="py-20 bg-background">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">Featured Projects</h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Calculator Project -->
+            <div class="modern-card rounded-2xl overflow-hidden group">
+                <div class="h-48 relative overflow-hidden bg-white flex items-center justify-center">
+                    <img src="images/calculator.png" alt="Calculator" 
+                         class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-white">Calculator</h3>
+                    <p class="text-gray-200 mb-4">Developed a responsive calculator application with a clean, modern design and intuitive user interface</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs border border-accent/30">HTML</span>
+                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs border border-primary/30">CSS</span>
+                        <span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs border border-secondary/30">JavaScript</span>
+                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs border border-accent/30">Visual Studio Code</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/13-Nhlumayo/calculator" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 py-2 border border-white/30 rounded-lg font-medium hover:bg-white/10 transition-colors duration-300 text-center inline-block text-white no-underline">
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Portfolio Website -->
+            <div class="modern-card rounded-2xl overflow-hidden group">
+                <div class="h-48 relative overflow-hidden bg-white flex items-center justify-center">
+                    <img src="images/nqube.png" alt="Personal Portfolio Website" 
+                         class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-white">Personal Portfolio Website</h3>
+                    <p class="text-gray-200 mb-4">Developed a responsive portfolio website to showcase my skills and projects with a clean, modern design</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs border border-accent/30">HTML</span>
+                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs border border-primary/30">CSS</span>
+                        <span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs border border-secondary/30">JavaScript</span>
+                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs border border-accent/30">Visual Studio Code</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="#" target="_blank" rel="noopener noreferrer"
+                           class="flex-1 py-2 border border-white/30 rounded-lg font-medium hover:bg-white/10 transition-colors duration-300 text-center inline-block text-white no-underline">
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The API House -->
+            <div class="modern-card rounded-2xl overflow-hidden group">
+                <div class="h-48 relative overflow-hidden bg-white flex items-center justify-center">
+                    <img src="images/The-API-e1744829591828 (1).png" alt="The API House" 
+                         class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-white">The API House (Pty) Ltd.</h3>
+                    <p class="text-gray-200 mb-4">Contributed to a team-built web platform focused on API testing and integration, enhancing functionality and user experience.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs border border-accent/30">WordPress</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://theapi.house/" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 py-2 bg-gradient-to-r from-accent to-primary rounded-lg font-medium hover:scale-105 transition-transform duration-300 text-center inline-block text-white no-underline">
+                            View
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PolicyPal Website -->
+            <div class="modern-card rounded-2xl overflow-hidden group">
+                <div class="h-48 relative overflow-hidden bg-gray-900 flex items-center justify-center">
+                    <img src="images/App (2).jpg" alt="PolicyPal Website" 
+                         class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-white">PolicyPal Website</h3>
+                    <p class="text-gray-200 mb-4">Collaborated on a WordPress website for an agency, implementing custom plugins and responsive design elements.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs border border-primary/30">WordPress</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://policypal.agency/" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 py-2 bg-gradient-to-r from-secondary to-accent rounded-lg font-medium hover:scale-105 transition-transform duration-300 text-center inline-block text-white no-underline">
+                            View
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PolicyPal Mobile App -->
+            <div class="modern-card rounded-2xl overflow-hidden group">
+                <div class="h-48 relative overflow-hidden bg-gray-900 flex items-center justify-center">
+                    <img src="images/App (2).jpg" alt="PolicyPal Mobile App" 
+                         class="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold mb-3 text-white">PolicyPal Mobile App</h3>
+                    <p class="text-gray-200 mb-4">Worked on a FlutterFlow mobile app for policy management, contributing to front-end development and MySQL backend integration via APIs.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-accent/20 text-accent rounded-full text-xs border border-accent/30">FlutterFlow</span>
+                        <span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs border border-primary/30">MySQL</span>
+                        <span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs border border-secondary/30">API Dog</span>
+                    </div>
+                    <div class="flex space-x-4">
+                        <a href="https://play.google.com/store/apps/details?id=com.theapihouse.policypal&hl=en_ZA" target="_blank" rel="noopener noreferrer" 
+                           class="flex-1 py-2 bg-gradient-to-r from-secondary to-accent rounded-lg font-medium hover:scale-105 transition-transform duration-300 text-center inline-block text-white no-underline">
+                            View
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-background">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2008</div>
+                        <div class="timeline-title">Started Primary Education</div>
+                        <div class="timeline-description">Began my educational journey at Amagcino Primary School, later attending Umgababa Primary School and Naidoo Memorial Primary School.</div>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-title">High School at Rossburgh</div>
+                        <div class="timeline-description">Enrolled at Rossburgh High School, where I developed a strong foundation and interest in technology.</div>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021</div>
+                        <div class="timeline-title">Started ICT Diploma</div>
+                        <div class="timeline-description">Began pursuing a Diploma in Information Communication Technology at Mangosuthu University of Technology.</div>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                   <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-title">Graduated with ICT Diploma</div>
+                        <div class="timeline-description">Completed my Diploma in Information Communication Technology, solidifying my skills in software development.</div>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                   <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-title">Discovered Running</div>
+                        <div class="timeline-description">Took up running as a hobby, eventually earning three medals in 5km races, showcasing dedication and discipline.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <!-- Contact Section -->
+<section id="contact" class="py-20 bg-background">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">Contact</h2>
+        
+        <div class="grid md:grid-cols-2 gap-12 md:items-stretch">
+            <!-- Contact Information -->
+            <div class="space-y-6 flex">
+                <div class="glass p-6 rounded-xl flex-1 flex flex-col">
+                    <h3 class="text-2xl font-bold mb-6 text-white">Get In Touch</h3>
+                    <div class="space-y-4 flex-1">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-accent"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Location</p>
+                                <p class="text-gray-200">Durban, KwaZulu Natal, South Africa</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-envelope text-primary"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Email</p>
+                                <a href="mailto:nqubekosnenhlanhla@gmail.com" class="text-gray-200 hover:text-accent transition-colors">
+                                    nqubekosnenhlanhla@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-phone text-secondary"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-medium">Phone</p>
+                                <p class="text-gray-200">081 448 1920</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-8">
+                        <h4 class="text-white font-medium mb-4">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://wa.me/+27814481920?text=Hello%20Nqubeko,%20may%20I%20chat%20with%20you?" 
+                               class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center hover:bg-green-500/30 transition-all duration-300">
+                                <i class="fab fa-whatsapp text-green-400"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/nqubeko-nhlumayo-6817b024b/" 
+                               class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500/30 transition-all duration-300">
+                                <i class="fab fa-linkedin text-blue-400"></i>
+                            </a>
+                            <a href="https://github.com/NqubekoNhlumayo" 
+                               class="w-12 h-12 bg-gray-500/20 rounded-full flex items-center justify-center hover:bg-gray-500/30 transition-all duration-300">
+                                <i class="fab fa-github text-gray-300"></i>
+                            </a>
+                            <a href="https://www.facebook.com/nqubeko.snenhlanhla" 
+                               class="w-12 h-12 bg-blue-600/20 rounded-full flex items-center justify-center hover:bg-blue-600/30 transition-all duration-300">
+                                <i class="fab fa-facebook text-blue-500"></i>
+                            </a>
+                            <a href="https://www.instagram.com/nqubeko.nhlumayo/" 
+                               class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center hover:bg-pink-500/30 transition-all duration-300">
+                                <i class="fab fa-instagram text-pink-400"></i>
+                            </a>
+                             <a href="https://www.tiktok.com/@nqubeko.nhlumayo?_t=ZS-8ytRii9KftX&_r=1" 
+                               class="w-12 h-12 bg-pink-500/20 rounded-full flex items-center justify-center hover:bg-pink-500/30 transition-all duration-300">
+                                <i class="fab fa-tiktok text-black-400"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="glass p-6 rounded-xl">
+                <form id="contactForm" action="https://formspree.io/f/mqkrwkpz" method="POST" class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-white font-medium mb-2">Name</label>
+                        <input type="text" id="name" name="name" required
+                               class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-white font-medium mb-2">Email</label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent">
+                    </div>
+                    
+                    <div>
+                        <label for="message" class="block text-white font-medium mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                                  class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent resize-none"></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="w-full py-3 bg-gradient-to-r from-accent to-primary text-white font-semibold rounded-lg hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="bg-background border-t border-white/10 py-8">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-300">&copy; 2024 Nqubeko Nhlumayo. All rights reserved.</p>
+            <div class="mt-4">
+                <button id="scrollToTop" class="w-12 h-12 bg-accent/20 border border-accent/30 rounded-full flex items-center justify-center hover:bg-accent/30 transition-all duration-300">
+                    <i class="fas fa-arrow-up text-accent"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            scrollIndicator.style.width = scrollPercent + '%';
+        });
+
+        // Scroll to top functionality
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Active navigation link highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPosition = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                const navLink = document.querySelector(`a[href="#${sectionId}"]`);
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    if (navLink) navLink.classList.add('active');
+                }
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Reset after form submission attempt
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // WhatsApp consent confirmation
+        document.querySelector('a[href*="wa.me"]').addEventListener('click', function(e) {
+            if (!confirm('Would you like to continue to chat with Nqubeko on WhatsApp?')) {
+                e.preventDefault();
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
